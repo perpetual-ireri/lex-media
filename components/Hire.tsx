@@ -1,6 +1,9 @@
 'use client'
 import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import Link from 'next/link' // Added Link for routing
 import { ShoppingCart, Check, X } from 'lucide-react'
+import { useCart } from '@/context/CartContext'
 
 type Equipment = {
   id: string
@@ -111,21 +114,33 @@ const process = [
 ]
 
 export default function Hire() {
+  const router = useRouter()
   const [activeCategory, setActiveCategory] = useState('All Equipment')
-  const [cart, setCart] = useState<string[]>([])
   const [cartOpen, setCartOpen] = useState(false)
+  
+  const { cart, addToCart, removeFromCart, cartTotal } = useCart()
 
   const filtered =
     activeCategory === 'All Equipment'
       ? equipment
       : equipment.filter((e) => e.category === activeCategory)
 
-  const toggleCart = (id: string) => {
-    setCart((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]))
+  const handleToggleCart = (item: Equipment) => {
+    const inCart = cart.some((c) => c.id === item.id)
+    
+    if (inCart) {
+      removeFromCart(item.id)
+    } else {
+      addToCart({
+        id: item.id,
+        name: item.name,
+        category: item.category as any,
+        pricePerDay: item.price,
+        features: item.specs,
+        badge: item.badge,
+      })
+    }
   }
-
-  const cartItems = equipment.filter((e) => cart.includes(e.id))
-  const cartTotal = cartItems.reduce((sum, item) => sum + item.price, 0)
 
   return (
     <div id="hire" className="bg-black min-h-screen text-white">
@@ -157,14 +172,15 @@ export default function Hire() {
               href="#catalogue"
               className="px-8 py-4 bg-amber-400 text-black font-semibold rounded-full hover:bg-amber-300 transition"
             >
-              Browse Catalogue
+              Browse Equipment
             </a>
-            <a
-              href="#"
+            {/* Updated Hero Button */}
+            <Link
+              href="/login"
               className="px-8 py-4 border border-white/30 text-white font-semibold rounded-full hover:bg-white/10 transition"
             >
-              Log In to Book
-            </a>
+              Log In to Hire
+            </Link>
           </div>
         </div>
       </section>
@@ -242,7 +258,7 @@ export default function Hire() {
         {/* Equipment grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((item) => {
-            const inCart = cart.includes(item.id)
+            const inCart = cart.some((c) => c.id === item.id)
             return (
               <div
                 key={item.id}
@@ -279,7 +295,7 @@ export default function Hire() {
                     <span className="text-white/50 text-sm"> / day</span>
                   </div>
                   <button
-                    onClick={() => item.available && toggleCart(item.id)}
+                    onClick={() => item.available && handleToggleCart(item)}
                     disabled={!item.available}
                     className={`px-4 py-2 rounded-full text-sm font-semibold transition ${
                       !item.available
@@ -328,12 +344,19 @@ export default function Hire() {
           dates, get an instant invoice, and confirm your booking.
         </p>
         <div className="flex flex-wrap gap-4 justify-center">
-          <button className="px-8 py-4 bg-amber-400 text-black font-semibold rounded-full hover:bg-amber-300 transition">
+          {/* Updated Ready to Book Buttons */}
+          <Link 
+            href="/login"
+            className="px-8 py-4 bg-amber-400 text-black font-semibold rounded-full hover:bg-amber-300 transition"
+          >
             Log In
-          </button>
-          <button className="px-8 py-4 border border-white/30 text-white font-semibold rounded-full hover:bg-white/10 transition">
+          </Link>
+          <Link 
+            href="/register"
+            className="px-8 py-4 border border-white/30 text-white font-semibold rounded-full hover:bg-white/10 transition"
+          >
             Create Account
-          </button>
+          </Link>
         </div>
       </section>
 
@@ -372,12 +395,12 @@ export default function Hire() {
               </button>
             </div>
 
-            {cartItems.length === 0 ? (
+            {cart.length === 0 ? (
               <p className="text-white/50 text-sm">Your cart is empty.</p>
             ) : (
               <>
                 <div className="space-y-4 mb-6">
-                  {cartItems.map((item) => (
+                  {cart.map((item) => (
                     <div
                       key={item.id}
                       className="flex items-start justify-between gap-4 p-4 rounded-lg bg-black border border-white/10"
@@ -385,11 +408,12 @@ export default function Hire() {
                       <div className="flex-1">
                         <div className="font-semibold text-sm">{item.name}</div>
                         <div className="text-amber-400 text-sm mt-1">
-                          KES {item.price.toLocaleString()} / day
+                          KES {item.pricePerDay.toLocaleString()} / day
                         </div>
+                        <div className="text-xs text-white/50 mt-1">Qty: {item.quantity}</div>
                       </div>
                       <button
-                        onClick={() => toggleCart(item.id)}
+                        onClick={() => removeFromCart(item.id)}
                         className="text-white/40 hover:text-red-400 transition"
                         aria-label="Remove item"
                       >
@@ -404,7 +428,13 @@ export default function Hire() {
                     KES {cartTotal.toLocaleString()}
                   </span>
                 </div>
-                <button className="w-full py-4 bg-amber-400 text-black font-semibold rounded-full hover:bg-amber-300 transition">
+                <button 
+                  onClick={() => {
+                    setCartOpen(false);
+                    router.push('/cart');
+                  }}
+                  className="w-full py-4 bg-amber-400 text-black font-semibold rounded-full hover:bg-amber-300 transition"
+                >
                   Log In to Checkout
                 </button>
               </>

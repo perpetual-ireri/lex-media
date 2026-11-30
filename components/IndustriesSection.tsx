@@ -8,7 +8,7 @@ export default function IndustriesSection() {
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
           <p className="text-amber-400 uppercase tracking-[0.3em] text-sm mb-4">Industries</p>
-          <h2 className="text-4xl md:text-5xl font-bold text-white">Expertise Across Sectors</h2>
+          <h2 className="text-4xl md:text-5xl font-bold text-white">Industries We Serve</h2>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {industries.map((ind, i) => (

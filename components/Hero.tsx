@@ -32,10 +32,14 @@ export default function Hero() {
         </p>
         <div className="flex flex-wrap gap-4 justify-center">
           <a href="#contact" className="px-8 py-4 bg-amber-400 text-black font-semibold rounded-full hover:bg-amber-300 transition">
-            Get a Free Quote
+            Book Us Now
           </a>
           <a href="#services" className="px-8 py-4 border border-white/30 text-white font-semibold rounded-full hover:bg-white/10 transition">
-            Explore Services
+            Explore Our Services
+          </a>
+          {/* NEW BUTTON ADDED HERE */}
+          <a href="#hire" className="px-8 py-4 border border-amber-400 text-amber-400 font-semibold rounded-full hover:bg-amber-400 hover:text-black transition">
+            Hire Equipment
           </a>
         </div>
       </motion.div>

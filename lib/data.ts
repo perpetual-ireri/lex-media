@@ -8,9 +8,9 @@ export const services = [
 ]
 
 export const industries = [
+  { title: 'Events', description: 'Multi-camera coverage and live streaming for Highlight reels,Multi-camera setup, and Live streaming.', features: ['Weddings & Ruracio', 'Engagements & Bridal Showers', 'Baby Showers & Gender Reveals','Birthdays & Anniversaries','Graduations & Celebrations','Concerts & Festivals'] },
+  { title: 'Corporate', description: 'Brand films, executive interviews, and event coverage that position your company as a market leader.', features: ['Corporate Events & Conferences','Brand films', 'Executive interviews', 'Product Launches & Award Ceremonies'] },
   { title: 'Luxury Real Estate', description: 'High-resolution photography and videography that helps agents and developers attract serious buyers.', features: ['Aerial property tours', 'Interior & exterior capture', 'Cinematic walkthroughs'] },
-  { title: 'Corporate', description: 'Brand films, executive interviews, and event coverage that position your company as a market leader.', features: ['Brand films', 'Executive interviews', 'Conference coverage'] },
-  { title: 'Events', description: 'Multi-camera coverage and live streaming for weddings, launches, and corporate gatherings.', features: ['Multi-camera setup', 'Live streaming', 'Highlight reels'] },
 ]
 
 export const process = [

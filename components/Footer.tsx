@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { services } from '@/lib/data'
 
 export default function Footer() {
@@ -21,6 +22,7 @@ export default function Footer() {
           <ul className="space-y-2">
             <li><a href="#about" className="text-white/50 hover:text-amber-400 text-sm transition">About</a></li>
             <li><a href="#industries" className="text-white/50 hover:text-amber-400 text-sm transition">Industries</a></li>
+            <li><a href="#hire" className="text-white/50 hover:text-amber-400 text-sm transition">Hire Equipment</a></li>
             <li><a href="#process" className="text-white/50 hover:text-amber-400 text-sm transition">Process</a></li>
             <li><a href="#contact" className="text-white/50 hover:text-amber-400 text-sm transition">Contact</a></li>
           </ul>
@@ -28,14 +30,25 @@ export default function Footer() {
         <div>
           <h4 className="text-white font-bold mb-4">Contact</h4>
           <ul className="space-y-2 text-white/50 text-sm">
-            <li>hello@lexmedia.co.ke</li>
-            <li>+254 700 000 000</li>
+            <li>lexmedia001@email.com</li>
+            <li>+254 795665275</li>
             <li>Nairobi, Kenya</li>
           </ul>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-white/10 text-center text-white/40 text-sm">
-        © {new Date().getFullYear()} Lex Media. All rights reserved.
+      
+      {/* Bottom Bar */}
+      <div className="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-white/40 text-sm">
+        <div>
+          © {new Date().getFullYear()} Lex Media. All rights reserved.
+        </div>
+        
+        {/* Legal Links */}
+        <div className="flex flex-wrap gap-6">
+          <Link href="/privacy" className="hover:text-amber-400 transition">Privacy Policy</Link>
+          <Link href="/terms" className="hover:text-amber-400 transition">Terms of Service</Link>
+          <Link href="/cancellation-policy" className="hover:text-amber-400 transition">Cancellation Policy</Link>
+        </div>
       </div>
     </footer>
   )

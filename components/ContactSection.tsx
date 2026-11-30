@@ -1,14 +1,45 @@
 'use client'
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react'
+import { Mail, Phone, MapPin, MessageCircle, Loader2 } from 'lucide-react' // Added Loader2
 
 export default function ContactSection() {
   const [sent, setSent] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState("")
 
-  const onSubmit = (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setSent(true)
+    setIsLoading(true)
+    setError("")
+
+    // Grab the form data using name attributes
+    const formData = new FormData(e.currentTarget)
+    const data = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      phone: formData.get("phone"),
+      message: formData.get("message"),
+    }
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      })
+
+      if (response.ok) {
+        setSent(true)
+      } else {
+        const errorData = await response.json()
+        setError(errorData.error || "Something went wrong. Please try again.")
+      }
+    } catch (err) {
+      setError("Failed to send message. Please check your connection.")
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -76,37 +107,68 @@ export default function ContactSection() {
           className="space-y-4"
         >
           {sent ? (
-            <div className="p-8 rounded-2xl bg-amber-400/10 border border-amber-400/30 text-amber-400 text-center">
-              Thank you! We'll be in touch shortly.
+            <div className="p-8 rounded-2xl bg-amber-400/10 border border-amber-400/30 text-amber-400 text-center flex flex-col items-center justify-center h-full min-h-[300px]">
+              <div className="w-16 h-16 bg-amber-400/20 rounded-full flex items-center justify-center mb-4">
+                <Mail size={32} />
+              </div>
+              <h3 className="text-2xl font-bold mb-2">Message Sent!</h3>
+              <p className="text-white/70">Thank you! We'll be in touch shortly.</p>
+              <button 
+                onClick={() => setSent(false)}
+                className="mt-6 text-sm text-amber-400 hover:underline"
+              >
+                Send another message
+              </button>
             </div>
           ) : (
             <>
+              {/* Added name attributes for the API */}
               <input
                 required
+                name="name"
                 placeholder="Your Name"
                 className="w-full px-4 py-3 rounded-lg bg-black border border-white/10 text-white placeholder-white/40 focus:border-amber-400 outline-none"
               />
               <input
                 required
                 type="email"
+                name="email"
                 placeholder="Email Address"
                 className="w-full px-4 py-3 rounded-lg bg-black border border-white/10 text-white placeholder-white/40 focus:border-amber-400 outline-none"
               />
               <input
+                name="phone"
                 placeholder="Phone (optional)"
                 className="w-full px-4 py-3 rounded-lg bg-black border border-white/10 text-white placeholder-white/40 focus:border-amber-400 outline-none"
               />
               <textarea
                 required
+                name="message"
                 rows={5}
                 placeholder="Tell us about your project..."
                 className="w-full px-4 py-3 rounded-lg bg-black border border-white/10 text-white placeholder-white/40 focus:border-amber-400 outline-none resize-none"
               />
+              
+              {/* Error Message display */}
+              {error && (
+                <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-red-400 text-sm">
+                  {error}
+                </div>
+              )}
+
               <button
                 type="submit"
-                className="w-full py-4 bg-amber-400 text-black font-semibold rounded-lg hover:bg-amber-300 transition"
+                disabled={isLoading}
+                className="w-full py-4 bg-amber-400 text-black font-semibold rounded-lg hover:bg-amber-300 transition flex items-center justify-center disabled:opacity-70"
               >
-                Send Message
+                {isLoading ? (
+                  <>
+                    <Loader2 size={20} className="animate-spin mr-2" />
+                    Sending...
+                  </>
+                ) : (
+                  "Send Message"
+                )}
               </button>
             </>
           )}
